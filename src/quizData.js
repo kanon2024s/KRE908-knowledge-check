@@ -1169,6 +1169,58 @@ const quizData = [
    "correctAnswer": "tofubeats",
    "difficulty": "hard",
    "note": "[「AIと音楽」KREVAxtofubeatsより](https://youtu.be/ngFJGSFaKdI?si=qfTeFD_DdJ7uGr-D)"
+ },
+ {
+   "FIELD1": 141,
+   "type": "choice",
+   "text": "KREVAが独立に伴い、初めて所持していたレコードの一部を売りに出した。<br />手放した枚数は約何枚？",
+   "choices": "100枚;900枚;500枚;1枚",
+   "correctAnswer": "900枚",
+   "difficulty": "hard",
+   "note": "レコードの日 SPECIAL INTERVIEW 2024で語られた。[インタビューを読む](https://record-day.jp/comment/special_interview_2024/)"
+ },
+ {
+   "FIELD1": 142,
+   "type": "choice",
+   "text": "KREVAが独立に伴い、初めて所持していたレコードの一部を売りに出した。<br />ただし、あるジャンルは手放せなかった。<br />そのジャンルとは何？",
+   "choices": "HIPHOP;ROCK;R&B;歌謡曲",
+   "correctAnswer": "HIPHOP",
+   "difficulty": "normal",
+   "note": "レコードの日 SPECIAL INTERVIEW 2024で語られた。[インタビューを読む](https://record-day.jp/comment/special_interview_2024/)"
+ },
+ {
+   "FIELD1": 143,
+   "type": "choice",
+   "text": "KREVAにtofubeatsの存在を教えた人物は誰？",
+   "choices": "SKY-HI;自分でdigった;PUNPEE;L-VOKAL",
+   "correctAnswer": "L-VOKAL",
+   "difficulty": "hard",
+   "note": "「AIと音楽」KREVAxtofubeatsで語られた。[ラジオを聴く](https://youtu.be/ngFJGSFaKdI?si=qfTeFD_DdJ7uGr-D)"
+ },
+ {
+   "FIELD1": 144,
+   "type": "text",
+   "text": "KREVAが一緒に暮らす犬の名前は？",
+   "correctAnswer": "ノノ;のの",
+   "fields": "ちゃん",
+   "difficulty": "normal"
+ },
+ {
+   "FIELD1": 145,
+   "type": "text",
+   "text": "KREVAが一緒に暮らす犬の犬種は？",
+   "correctAnswer": "ティーカッププードル",
+   "fields": "答え",
+   "difficulty": "hard"
+ },
+ {
+   "FIELD1": 146,
+   "type": "choice",
+   "text": "ツアー「TOTAL908 」のTOKYO DOME CITY HALL公演にて<br />トータルでKREVAを感じられるメドレーとして披露されたメドレーの別名はa.k.a何メドレー？",
+   "choices": "第一印象メドレー;三色団子のピンクだけ;ねぎまのもも肉;名刺交換",
+   "correctAnswer": "第一印象メドレー",
+   "difficulty": "normal",
+   "note": "DVD / BLU-RAY KREVA CONCERT TOUR 2017「TOTAL 908」TOKYO DOME CITY HALLに収録[ディスコグラフィー](https://kreva.club/discography/3769/)"
  }
 ]
     export default quizData;

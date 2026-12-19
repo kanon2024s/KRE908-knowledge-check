@@ -314,7 +314,7 @@ useEffect(() => {
       <div>
         {labels.map((label, index) => (
           <div key={index}>
-            {["人", "個", "色", "ver", "点", "県", "男"].includes(label) ? (
+            {["人", "個", "色", "ver", "点", "県", "男", "ちゃん"].includes(label) ? (
               <>
                 <input
                   type="text"
