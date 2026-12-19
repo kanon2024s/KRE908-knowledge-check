@@ -1167,7 +1167,8 @@ const quizData = [
    "text": "イッサイガッサイのリリックでまだまだダラダラ過ごすのは何曜日?",
    "choices": "Monday;Sunday;Tuesday;Saturday",
    "correctAnswer": "Monday",
-   "difficulty": "easy"
+   "difficulty": "easy",
+   "note": "[YouTubeでイッサイガッサイを聴く](https://youtu.be/7FJZWjGjEBc)"
  }
 ]
     export default quizData;
