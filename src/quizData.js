@@ -1160,6 +1160,15 @@ const quizData = [
    "choices": "350人;650人;908人;500人",
    "correctAnswer": "650人",
    "difficulty": "medium"
+ },
+ {
+   "FIELD1": 140,
+   "type": "choice",
+   "text": "KREVAは、あるツアーのリハーサル中にトラブルが発生した際、すぐさまヨドバシカメラへMacを買いに走った。<br /><br />その行動の背景には、直近で、あるアーティストがライブ中に発生したトラブルの様子をYouTubeに動画として公開しており、KREVAがその映像を見ていたことが関係している。<br /><br />では、この動画を公開していたアーティストとは誰か？",
+   "choices": "PUNPEE;久保田利伸;三浦大知;tofubeats",
+   "correctAnswer": "tofubeats",
+   "difficulty": "hard",
+   "note": "[「AIと音楽」KREVAxtofubeatsより](https://youtu.be/ngFJGSFaKdI?si=qfTeFD_DdJ7uGr-D)"
  }
 ]
     export default quizData;
