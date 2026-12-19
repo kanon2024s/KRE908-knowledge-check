@@ -1160,15 +1160,6 @@ const quizData = [
    "choices": "350人;650人;908人;500人",
    "correctAnswer": "650人",
    "difficulty": "medium"
- },
-{
-   "FIELD1": 140,
-   "type": "choice",
-   "text": "イッサイガッサイのリリックでまだまだダラダラ過ごすのは何曜日?",
-   "choices": "Monday;Sunday;Tuesday;Saturday",
-   "correctAnswer": "Monday",
-   "difficulty": "easy",
-   "note": "[YouTubeでイッサイガッサイを聴く](https://youtu.be/7FJZWjGjEBc)"
  }
 ]
     export default quizData;
