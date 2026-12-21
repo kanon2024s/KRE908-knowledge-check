@@ -846,3 +846,36 @@ button {
   color: #555;
   font-size: 0.95rem;
 }
+
+/* ==========================================================
+   スマホで次の問題に紫枠が残る問題への対策（決定版）
+
+   原因は index.css（Vite初期テンプレート）の
+   button:hover { border-color: #646cff } と transition。
+   スマホではタップした位置のhover状態が残りやすく、
+   次の問題の同じ位置の選択肢に紫枠が付いて見えていた。
+   ========================================================== */
+
+/* 選択肢ボタンでは枠色のtransitionを止める（残留がにじんで見えるのを防ぐ） */
+.choice-button {
+  transition: none !important;
+}
+
+/* タッチ環境ではhoverによる枠・背景の変化を一切起こさない。
+   紫枠は選択中クラス（.choice-button-selected）のときだけ表示する */
+@media (hover: none) {
+  .choice-button:hover {
+    border-color: #ccc !important;
+    background-color: #fff !important;
+  }
+}
+
+/* 選択中は、フォーカス／hoverの無効化ルールより優先して紫枠を表示する */
+.choice-button.choice-button-selected,
+.choice-button.choice-button-selected:hover,
+.choice-button.choice-button-selected:focus,
+.choice-button.choice-button-selected:active {
+  border-color: #6c63b5 !important;
+  background-color: #efeaf7 !important;
+  box-shadow: 0 0 8px rgba(108, 99, 181, 0.55) !important;
+}

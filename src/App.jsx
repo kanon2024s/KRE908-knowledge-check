@@ -321,15 +321,21 @@ useEffect(() => {
  const renderChoices = (choices) =>
     choices.split(";").map((choice, index) => (
       <button
-        key={`q${currentQuestionIndex}-c${index}-${choice}`}
+        // 問題ごとにキーを変えてDOMを作り直し、前の問題の見た目を持ち越さない
+        key={`q${currentQuestion.FIELD1}-${currentQuestionIndex}-c${index}`}
         ref={(el) => (choiceButtonRefs.current[index] = el)} // ← このボタン自身のDOM要素を保持する
         tabIndex={-1}
-        onClick={() => {
-          setSelectedChoiceIndex(index); // ← クリックされた瞬間にReactのstateとして記録する
-          handleAnswer(
-            choice.trim() === currentQuestion.correctAnswer.trim(),
-            choice
-          );
+        onClick={(e) => {
+          // 選択表示中（次の問題へ移る直前）の連打は受け付けない
+          if (selectedChoiceIndex !== null) return;
+          // スマホでタップ時のフォーカス／hoverの見た目が残らないよう外す
+          e.currentTarget.blur();
+          // まず選択したことが分かるよう紫枠を表示し、少し待ってから次へ進む。
+          // 以前は選択と同時に次へ進んでいたため、紫枠が一瞬も見えないうえに
+          // スマホのhover残留だけが次の問題に残って見えていた。
+          setSelectedChoiceIndex(index);
+          const isCorrect = choice.trim() === currentQuestion.correctAnswer.trim();
+          setTimeout(() => handleAnswer(isCorrect, choice), 250);
         }}
         // 紫の枠は CSS の :hover や :focus に頼らず、
         // 「selectedChoiceIndex と一致しているかどうか」だけで判定する
@@ -632,7 +638,7 @@ useEffect(() => {
               {(timeLeft % 60).toString().padStart(2, "0")}
             </div>
             {currentQuestion.type === "choice" ? (
-              <div key={`choices-wrapper-${currentQuestionIndex}`}>{renderChoices(currentQuestion.choices)}</div>
+              <div key={`choices-wrapper-${currentQuestion.FIELD1}-${currentQuestionIndex}`}>{renderChoices(currentQuestion.choices)}</div>
             ) : (
               <div>{renderTextFields()}</div>
             )}
@@ -640,7 +646,7 @@ useEffect(() => {
 
           {currentQuestionIndex > 0 && (
             <div className="back-button-container">
-              <button onClick={goBackOneQuestion}>前に戻る</button>
+              <button onClick={goBackOneQuestion} disabled={selectedChoiceIndex !== null}>前に戻る</button>
             </div>
           )}
         </>
