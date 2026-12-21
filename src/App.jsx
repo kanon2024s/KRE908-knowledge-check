@@ -607,7 +607,7 @@ useEffect(() => {
         onChange={(e) => setSelectedDifficulty(e.target.value)}
       >
         <option value="all">すべて(4択と直接入力がまぜまぜ)</option>
-        <option value="easy">簡単(まだ問題が無いよ)</option>
+        <option value="easy">簡単</option>
         <option value="normal">普通(4択で挑戦)</option>
         <option value="hard">難しい(答えを直接入力して挑戦)</option>
       </select>

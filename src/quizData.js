@@ -1221,6 +1221,142 @@ const quizData = [
    "correctAnswer": "第一印象メドレー",
    "difficulty": "normal",
    "note": "DVD / BLU-RAY KREVA CONCERT TOUR 2017「TOTAL 908」TOKYO DOME CITY HALLに収録[ディスコグラフィー](https://kreva.club/discography/3769/)"
+ },
+ {
+   "FIELD1": 147,
+   "type": "choice",
+   "text": "KREVAの読み方は？",
+   "choices": "クレヴァ;クレバ;ケレバ;クルバ",
+   "correctAnswer": "クレバ",
+   "difficulty": "easy"
+ },
+ {
+   "FIELD1": 148,
+   "type": "choice",
+   "text": "KREVAは主に何のジャンルのアーティスト？",
+   "choices": "演歌;ロック;ヒップホップ;クラシック",
+   "correctAnswer": "ヒップホップ",
+   "difficulty": "easy"
+ },
+ {
+   "FIELD1": 149,
+   "type": "choice",
+   "text": "KREVAが所属するグループは？",
+   "choices": "KICK THE CAN CREW;RIP SLYME;m-flo;ORANGE RANGE",
+   "correctAnswer": "KICK THE CAN CREW",
+   "difficulty": "easy"
+ },
+ {
+   "FIELD1": 150,
+   "type": "choice",
+   "text": "KICK THE CAN CREWのKREVA以外のメンバーは？",
+   "choices": "LITTLEとMCU;RYO-ZとILMARI;VERBALと☆Taku;Mummy-Dと宇多丸",
+   "correctAnswer": "LITTLEとMCU",
+   "difficulty": "easy"
+ },
+ {
+   "FIELD1": 151,
+   "type": "choice",
+   "text": "KICK THE CAN CREWがNHK紅白歌合戦で歌った曲は？",
+   "choices": "アンバランス;マルシェ;クリスマス・イブRap;スーパーオリジナル",
+   "correctAnswer": "マルシェ",
+   "difficulty": "easy"
+ },
+ {
+   "FIELD1": 152,
+   "type": "choice",
+   "text": "「クレバの日」は何月何日？",
+   "choices": "8月9日;9月8日;9月18日;6月18日",
+   "correctAnswer": "9月8日",
+   "difficulty": "easy"
+ },
+ {
+   "FIELD1": 153,
+   "type": "choice",
+   "text": "代表曲「音色」の読み方は？",
+   "choices": "おんしょく;おといろ;ねしょく;ねいろ",
+   "correctAnswer": "ねいろ",
+   "difficulty": "easy"
+ },
+ {
+   "FIELD1": 154,
+   "type": "choice",
+   "text": "「イッサイガッサイ」は主にどの季節を歌った曲？",
+   "choices": "春;夏;秋;冬",
+   "correctAnswer": "夏",
+   "difficulty": "easy"
+ },
+ {
+   "FIELD1": 155,
+   "type": "choice",
+   "text": "「イッサイガッサイ」の歌詞で、新宿へ買い物に行くのは何曜日？",
+   "choices": "Monday;Tuesday;Friday;Saturday",
+   "correctAnswer": "Tuesday",
+   "difficulty": "easy"
+ },
+ {
+   "FIELD1": 156,
+   "type": "choice",
+   "text": "「全速力」でKREVAとコラボしているのは？",
+   "choices": "星野源;米津玄師;三浦大知;藤井風",
+   "correctAnswer": "三浦大知",
+   "difficulty": "easy"
+ },
+ {
+   "FIELD1": 157,
+   "type": "choice",
+   "text": "「くればいいのに」で歌っているのは、SPITZの誰？",
+   "choices": "草野マサムネ;三輪テツヤ;田村明浩;﨑山龍男",
+   "correctAnswer": "草野マサムネ",
+   "difficulty": "easy"
+ },
+ {
+   "FIELD1": 158,
+   "type": "choice",
+   "text": "「ファンキーグラマラス」でKREVAと組んでいるのは？",
+   "choices": "宇多丸;Mummy-D;ZEEBRA;般若",
+   "correctAnswer": "Mummy-D",
+   "difficulty": "easy"
+ },
+ {
+   "FIELD1": 159,
+   "type": "choice",
+   "text": "KREVAという名前の由来になった英単語は？",
+   "choices": "crazy;clever;creative;crown",
+   "correctAnswer": "clever",
+   "difficulty": "easy"
+ },
+ {
+   "FIELD1": 160,
+   "type": "choice",
+   "text": "KREVAがMCバトルで達成した記録は？",
+   "choices": "2連覇;3連覇;5連覇;10連覇",
+   "correctAnswer": "3連覇",
+   "difficulty": "easy"
+ },
+ {
+   "FIELD1": 161,
+   "type": "choice",
+   "text": "曲名「BESHI」の読み方は？",
+   "choices": "ベッシ;ベーシ;ベシ;ビーイーエスエイチアイ",
+   "correctAnswer": "ベシ",
+   "difficulty": "easy"
+ },
+ {
+   "FIELD1": 162,
+   "type": "choice",
+   "text": "シングル「青」と「赤」が収録されているアルバムは？",
+   "choices": "新人クレバ;愛・自分博;心臓;SPACE",
+   "correctAnswer": "心臓",
+   "difficulty": "easy"
+ },
+ {
+   "FIELD1": 163,
+   "type": "choice",
+   "text": "アルバム『愛・自分博』がオリコン1位を取ったことで初となったのは？",
+   "choices": "日本人アーティスト初;ヒップホップのソロアーティスト初;青森県出身者初;男性ソロ初",
+   "correctAnswer": "ヒップホップのソロアーティスト初",
+   "difficulty": "easy"
  }
 ]
     export default quizData;
