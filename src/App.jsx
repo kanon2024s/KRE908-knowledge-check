@@ -10,6 +10,7 @@ import {
   fetchQuestionStats,
 } from "./supabaseHelpers";
 import { getAnonymousId } from "./anonymousId";
+import { loadRandomIllustration, generateResultImage } from "./resultImage";
 
 const shuffleArray = (array) => {
   const shuffled = [...array];
@@ -96,6 +97,8 @@ function App() {
   const [isChallengeMode, setIsChallengeMode] = useState(false); // 挑戦URLの問題で遊んでいるか
   const [questionStats, setQuestionStats] = useState({}); // みんなの正答率 {問題ID: {total, correct}}
   const [shareCopied, setShareCopied] = useState(false); // 挑戦URLをコピーした直後か
+  const [resultImage, setResultImage] = useState(null); // 結果画像 {blob, url, illustrationIndex}
+  const [isGeneratingImage, setIsGeneratingImage] = useState(false);
   const [page, setPage] = useState("top"); // ←ここ追加！！
   const [currentQuestionIndex, setCurrentQuestionIndex] = useState(0);
   const [score, setScore] = useState(0);
@@ -422,6 +425,66 @@ useEffect(() => {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [page]);
 
+  // 結果画像（イラスト入り）を生成する。イラストを変えるときは excludeIndex で今のを除く
+  const createResultImage = async (excludeIndex = null) => {
+    setIsGeneratingImage(true);
+    try {
+      const illustration = await loadRandomIllustration(excludeIndex);
+      const blob = await generateResultImage({
+        score,
+        total: shuffledQuestions.length,
+        comment: resultComment,
+        challengeUrl: buildChallengeUrl(),
+        illustrationDataUrl: illustration.dataUrl,
+      });
+      setResultImage((prev) => {
+        if (prev?.url) URL.revokeObjectURL(prev.url);
+        return {
+          blob,
+          url: URL.createObjectURL(blob),
+          illustrationIndex: illustration.index,
+        };
+      });
+    } catch (error) {
+      console.error("結果画像の生成に失敗しました:", error);
+    } finally {
+      setIsGeneratingImage(false);
+    }
+  };
+
+  useEffect(() => {
+    if (page !== "result") return;
+    createResultImage();
+    // 結果画面に入ったタイミングで1回だけ生成する
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [page]);
+
+  const handleShareResultImage = async () => {
+    if (!resultImage) return;
+    const file = new File([resultImage.blob], "kreva-quiz-result.png", {
+      type: "image/png",
+    });
+    // スマホでは共有メニューからInstagramストーリーズ等へ投稿できる
+    if (navigator.canShare && navigator.canShare({ files: [file] })) {
+      try {
+        await navigator.share({
+          files: [file],
+          title: "KREVAクイズ | KREVA Knowledge Check",
+          text: buildShareText(),
+        });
+        return;
+      } catch {
+        // 共有をキャンセルした場合は何もしない
+        return;
+      }
+    }
+    // 共有メニューが使えない環境では画像をダウンロードする
+    const link = document.createElement("a");
+    link.href = resultImage.url;
+    link.download = "kreva-quiz-result.png";
+    link.click();
+  };
+
   // 今回の問題セットと同じ問題に挑戦できるURLを作る
   const buildChallengeUrl = () => {
     const ids = shuffledQuestions.map((q) => q.FIELD1).join(",");
@@ -663,6 +726,31 @@ useEffect(() => {
 
           <div className="share-section">
             <p className="share-label">結果をシェアして、同じ問題で勝負しよう</p>
+            {resultImage && (
+              <img
+                src={resultImage.url}
+                alt="結果シェア用画像"
+                className="result-image-preview"
+              />
+            )}
+            <div className="share-buttons">
+              <button
+                type="button"
+                className="share-button share-button-image"
+                onClick={handleShareResultImage}
+                disabled={!resultImage || isGeneratingImage}
+              >
+                {isGeneratingImage ? "画像を作成中…" : "結果画像をシェア"}
+              </button>
+              <button
+                type="button"
+                className="share-button"
+                onClick={() => createResultImage(resultImage?.illustrationIndex)}
+                disabled={isGeneratingImage}
+              >
+                イラストを変える
+              </button>
+            </div>
             <div className="share-buttons">
               <button type="button" className="share-button share-button-x" onClick={handleShareOnX}>
                 Xでシェア

@@ -879,3 +879,24 @@ button {
   background-color: #efeaf7 !important;
   box-shadow: 0 0 8px rgba(108, 99, 181, 0.55) !important;
 }
+
+/* 結果シェア用画像のプレビュー */
+.result-image-preview {
+  display: block;
+  width: min(240px, 65vw);
+  margin: 8px auto 12px;
+  border-radius: 12px;
+  box-shadow: 0 4px 16px rgba(46, 42, 74, 0.35);
+}
+
+.share-button-image {
+  background-color: #6c63b5;
+  border-color: #6c63b5;
+  color: #fff;
+  font-weight: bold;
+}
+
+.share-button:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
