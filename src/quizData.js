@@ -1203,7 +1203,7 @@ const quizData = [
    "text": "KREVAが一緒に暮らす犬の名前は？",
    "correctAnswer": "ノノ;のの",
    "fields": "ちゃん",
-   "difficulty": "normal"
+   "difficulty": "hard"
  },
  {
    "FIELD1": 145,
