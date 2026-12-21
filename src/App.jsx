@@ -740,14 +740,26 @@ useEffect(() => {
               />
             )}
             <div className="share-buttons">
-              <button
-                type="button"
-                className="share-button share-button-sns"
-                onClick={handleShareOnSns}
-                disabled={isPerfectScore && (!resultImage || isGeneratingImage)}
-              >
-                {isPerfectScore && isGeneratingImage ? "画像を作成中…" : "SNSでシェア"}
-              </button>
+              {isPerfectScore ? (
+                // 全問正解時: 画像付きで共有メニューからSNSを選んでもらう
+                <button
+                  type="button"
+                  className="share-button share-button-sns"
+                  onClick={handleShareOnSns}
+                  disabled={!resultImage || isGeneratingImage}
+                >
+                  {isGeneratingImage ? "画像を作成中…" : "SNSでシェア"}
+                </button>
+              ) : (
+                // 誤答がある時: Xの投稿画面へ直接飛ぶ
+                <button
+                  type="button"
+                  className="share-button share-button-x"
+                  onClick={handleShareOnX}
+                >
+                  Xでシェア
+                </button>
+              )}
               <button type="button" className="share-button" onClick={handleCopyChallengeUrl}>
                 {shareCopied ? "コピーしたよ！" : "挑戦URLをコピー"}
               </button>
