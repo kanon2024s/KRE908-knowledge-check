@@ -461,9 +461,10 @@ useEffect(() => {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [page]);
 
-  // 結果画像付きシェア。全問正解時は画像を添付し、それ以外はテキストのみ。
-  // スマホでは共有メニューが開くので、X / Instagramはユーザーが選ぶ。
-  const handleShareResult = async (platform) => {
+  // Instagram向けの結果画像シェア（全問正解時のみ）。
+  // スマホでは共有メニューが開くので、Instagramはユーザーが選ぶ。
+  // Xは画像添付と直接起動を両立できないため、handleShareOnXで直接投稿画面を開く。
+  const handleShareOnInstagram = async () => {
     if (isPerfectScore && resultImage) {
       const file = new File([resultImage.blob], "kreva-quiz-result.png", {
         type: "image/png",
@@ -480,17 +481,11 @@ useEffect(() => {
         }
         return;
       }
-      if (platform === "instagram") {
-        // 共有メニューが使えない環境では画像をダウンロードする
-        const link = document.createElement("a");
-        link.href = resultImage.url;
-        link.download = "kreva-quiz-result.png";
-        link.click();
-        return;
-      }
-    }
-    if (platform === "x") {
-      handleShareOnX();
+      // 共有メニューが使えない環境では画像をダウンロードする
+      const link = document.createElement("a");
+      link.href = resultImage.url;
+      link.download = "kreva-quiz-result.png";
+      link.click();
     }
   };
 
@@ -734,19 +729,18 @@ useEffect(() => {
               <button
                 type="button"
                 className="share-button share-button-x"
-                onClick={() => handleShareResult("x")}
-                disabled={isPerfectScore && isGeneratingImage}
+                onClick={handleShareOnX}
               >
                 結果をXでシェア
               </button>
               {isPerfectScore && (
                 <button
                   type="button"
-                  className="share-button share-button-image"
-                  onClick={() => handleShareResult("instagram")}
+                  className="share-button share-button-instagram"
+                  onClick={handleShareOnInstagram}
                   disabled={!resultImage || isGeneratingImage}
                 >
-                  {isGeneratingImage ? "画像を作成中…" : "Instagramでシェア"}
+                  {isGeneratingImage ? "画像を作成中…" : "結果をInstagramでシェア"}
                 </button>
               )}
               <button type="button" className="share-button" onClick={handleCopyChallengeUrl}>

@@ -900,3 +900,11 @@ button {
   opacity: 0.55;
   cursor: default;
 }
+
+/* Instagramアイコン寄りのグラデーション */
+.share-button-instagram {
+  background: linear-gradient(45deg, #feda75, #fa7e1e, #d62976, #962fbf, #4f5bd5);
+  border: none;
+  color: #fff;
+  font-weight: bold;
+}
