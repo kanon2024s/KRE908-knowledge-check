@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef } from "react";
+import React, { useState, useEffect, useRef, useMemo } from "react";
 import "./App.css";
 import quizData from "./quizData";
 import newsData from "./newsData";
@@ -74,6 +74,13 @@ function App() {
   const [selectedChoiceIndex, setSelectedChoiceIndex] = useState(null); // ← 今選ばれている選択肢の番号（iOSのフォーカス残留対策）
   const choiceButtonRefs = useRef([]); // ← 各選択肢ボタンのDOM要素を直接保持する（iOS対策の最終手段）
   const [openNoteIndex, setOpenNoteIndex] = useState(null); // ← 結果画面で、今どの問題の補足（吹き出し）が開いているか
+  // 一言コメントは結果が確定した時点で1回だけ決めて固定する。
+  // レンダリングのたびにランダムで選び直すと、補足を開く等の再描画で
+  // コメントが変わってしまうため、showResult/scoreが変わらない間は同じ値を返す。
+  const resultComment = useMemo(
+    () => getRandomCommentForScore(score),
+    [showResult, score]
+  );
 
   const currentQuestion = shuffledQuestions[currentQuestionIndex];
 
@@ -493,7 +500,7 @@ useEffect(() => {
  
           <p className="comment-label">一言コメント</p>
 
-          <div className="comment-box">{getRandomCommentForScore(score)}</div>
+          <div className="comment-box">{resultComment}</div>
 
           <ScoreSubmitForm score={score} difficulty={selectedDifficulty} />
 
