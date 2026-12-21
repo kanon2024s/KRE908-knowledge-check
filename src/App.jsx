@@ -473,7 +473,9 @@ useEffect(() => {
           await navigator.share({
             files: [file],
             title: "KREVAクイズ | KREVA Knowledge Check",
-            text: buildShareText(),
+            // Xでは画像＋このテキスト（挑戦URL入り）で投稿できる。
+            // Instagramストーリーズではテキストは使われず画像だけが投稿される。
+            text: `${buildShareText()}\n${buildChallengeUrl()}`,
           });
         } catch {
           // 共有をキャンセルした場合は何もしない
