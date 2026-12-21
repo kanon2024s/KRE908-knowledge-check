@@ -521,46 +521,71 @@ useEffect(() => {
     return parts;
   };
 
+  const difficultySelect = (
+    <div className="difficulty-select">
+      <p>難易度を選んでね：</p>
+      <select
+        value={selectedDifficulty}
+        onChange={(e) => setSelectedDifficulty(e.target.value)}
+      >
+        <option value="all">すべて(4択と直接入力がまぜまぜ)</option>
+        <option value="easy">簡単(まだ問題が無いよ)</option>
+        <option value="normal">普通(4択で挑戦)</option>
+        <option value="hard">難しい(答えを直接入力して挑戦)</option>
+      </select>
+    </div>
+  );
+
   return (
     <div className="quiz-container">
       {page === "top" && (
   <div className="top-page">
     <h1 className="text-5xl font-bold title1">KREVA Knowledge Check</h1>
 
-    <div className="difficulty-select">
-  <p>難易度を選んでね：</p>
-  <select
-    value={selectedDifficulty}
-    onChange={(e) => setSelectedDifficulty(e.target.value)}
-  >
-    <option value="all">すべて(4択と直接入力がまぜまぜ)</option>
-    <option value="easy">簡単(まだ問題が無いよ)</option>
-    <option value="normal">普通(4択で挑戦)</option>
-    <option value="hard">難しい(答えを直接入力して挑戦)</option>
-  </select>
-    </div>
-          {challenge.questions.length > 0 && (
-            <div className="challenge-banner">
-              <p>挑戦状が届いてるよ！友達と同じ{challenge.questions.length}問に挑戦しよう</p>
+          {challenge.questions.length > 0 ? (
+            <>
+              {/* 挑戦URLで来た人には、まず挑戦を主役として見せる */}
+              <div className="challenge-banner">
+                <p>挑戦状が届いてるよ！友達と同じ{challenge.questions.length}問に挑戦しよう</p>
+                <button
+                  className="challenge-start-button"
+                  onClick={() => {
+                    setIsChallengeMode(true);
+                    setPage("quiz");
+                  }}
+                >
+                  同じ問題に挑戦する
+                </button>
+              </div>
+
+              {/* 通常モードは、難易度選択とスタートボタンをひとまとめにして
+                  「難易度は通常モード用」だと分かるようにする */}
+              <div className="normal-mode-section">
+                <p className="normal-mode-label">または、難易度を選んで通常モードで遊ぶ</p>
+                {difficultySelect}
+                <button
+                  onClick={() => {
+                    setIsChallengeMode(false);
+                    setPage("quiz");
+                  }}
+                >
+                  通常モードでスタート
+                </button>
+              </div>
+            </>
+          ) : (
+            <>
+              {difficultySelect}
               <button
-                className="challenge-start-button"
                 onClick={() => {
-                  setIsChallengeMode(true);
+                  setIsChallengeMode(false);
                   setPage("quiz");
                 }}
               >
-                同じ問題に挑戦する
+                スタート
               </button>
-            </div>
+            </>
           )}
-          <button
-            onClick={() => {
-              setIsChallengeMode(false);
-              setPage("quiz");
-            }}
-          >
-            {challenge.questions.length > 0 ? "通常モードでスタート" : "スタート"}
-          </button>
           <button className="ranking-link-button" onClick={() => setPage("ranking")}>
             ランキングを見る
           </button>
