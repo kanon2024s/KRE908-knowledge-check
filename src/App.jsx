@@ -4,7 +4,11 @@ import quizData from "./quizData";
 import newsData from "./newsData";
 import RankingPage from "./components/RankingPage";
 import ScoreSubmitForm from "./components/ScoreSubmitForm";
-import { recordPlayLog } from "./supabaseHelpers";
+import {
+  recordPlayLog,
+  recordQuestionResults,
+  fetchQuestionStats,
+} from "./supabaseHelpers";
 import { getAnonymousId } from "./anonymousId";
 
 const shuffleArray = (array) => {
@@ -58,8 +62,40 @@ const isMultiFieldCorrectAnswer = (userAnswers, correctAnswer) => {
   });
 };
 
+// 挑戦URL（?q=問題ID,問題ID,...&d=難易度）から、同じ問題セットを復元する。
+// 共有されたURLで開かれたときに、友達と同じ問題に挑戦できるようにするためのもの。
+const getChallengeFromUrl = () => {
+  try {
+    const params = new URLSearchParams(window.location.search);
+    const ids = (params.get("q") || "")
+      .split(",")
+      .map((id) => Number(id))
+      .filter((id) => Number.isInteger(id) && id > 0);
+    const uniqueIds = [...new Set(ids)].slice(0, 10);
+    const questions = uniqueIds
+      .map((id) => quizData.find((q) => q.FIELD1 === id))
+      .filter(Boolean);
+    const difficulty = params.get("d");
+    return {
+      questions,
+      difficulty: ["all", "easy", "normal", "hard"].includes(difficulty)
+        ? difficulty
+        : "all",
+    };
+  } catch {
+    return { questions: [], difficulty: "all" };
+  }
+};
+
 function App() {
-  const [selectedDifficulty, setSelectedDifficulty] = useState("all"); // ←★これを追加
+  // 挑戦URLで開かれた場合は、その問題セットと難易度を初期値にする
+  const [challenge] = useState(getChallengeFromUrl);
+  const [selectedDifficulty, setSelectedDifficulty] = useState(
+    challenge.questions.length > 0 ? challenge.difficulty : "all"
+  );
+  const [isChallengeMode, setIsChallengeMode] = useState(false); // 挑戦URLの問題で遊んでいるか
+  const [questionStats, setQuestionStats] = useState({}); // みんなの正答率 {問題ID: {total, correct}}
+  const [shareCopied, setShareCopied] = useState(false); // 挑戦URLをコピーした直後か
   const [page, setPage] = useState("top"); // ←ここ追加！！
   const [currentQuestionIndex, setCurrentQuestionIndex] = useState(0);
   const [score, setScore] = useState(0);
@@ -188,12 +224,15 @@ useEffect(() => {
 
 useEffect(() => {
   if (page === "quiz") {
-    const filtered =
-      selectedDifficulty === "all"
-        ? quizData
-        : quizData.filter((q) => q.difficulty === selectedDifficulty);
-
-    const shuffled = shuffleArray(filtered).slice(0, 10);
+    // 挑戦モードのときはランダムではなく、URLで指定された問題をその順番で出す
+    const shuffled =
+      isChallengeMode && challenge.questions.length > 0
+        ? challenge.questions
+        : shuffleArray(
+            selectedDifficulty === "all"
+              ? quizData
+              : quizData.filter((q) => q.difficulty === selectedDifficulty)
+          ).slice(0, 10);
     setShuffledQuestions(shuffled);
     setCurrentQuestionIndex(0);
     setScore(0);
@@ -260,6 +299,22 @@ useEffect(() => {
         difficulty: selectedDifficulty,
         wrongQuestions,
       });
+
+      // みんなの正答率用に、問題ごとの正誤も記録する。
+      // 記録が終わってから集計を取り直すことで、自分の結果も含めた正答率を表示する。
+      const questionResults = shuffledQuestions.map((q, i) => ({
+        questionId: q.FIELD1,
+        isCorrect: Boolean(newAnswers[i]?.isCorrect),
+      }));
+      recordQuestionResults({
+        anonymousId: getAnonymousId(),
+        difficulty: selectedDifficulty,
+        results: questionResults,
+      }).then(() =>
+        fetchQuestionStats(questionResults.map((r) => r.questionId)).then(
+          (stats) => setQuestionStats(stats)
+        )
+      );
     }
   };
 
@@ -352,7 +407,59 @@ useEffect(() => {
     );
   };
 
+  useEffect(() => {
+    if (page !== "result" || shuffledQuestions.length === 0) return;
+    fetchQuestionStats(shuffledQuestions.map((q) => q.FIELD1)).then((stats) =>
+      setQuestionStats(stats)
+    );
+    // shuffledQuestionsは結果画面の間は変わらないため、pageの変化だけを見る
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [page]);
+
+  // 今回の問題セットと同じ問題に挑戦できるURLを作る
+  const buildChallengeUrl = () => {
+    const ids = shuffledQuestions.map((q) => q.FIELD1).join(",");
+    return `${window.location.origin}${window.location.pathname}?q=${ids}&d=${selectedDifficulty}`;
+  };
+
+  const buildShareText = () =>
+    `KREVAクイズ「KREVA Knowledge Check」で${shuffledQuestions.length}問中${score}問正解！一言コメントは「${resultComment}」\n同じ問題に挑戦してみて！ #KREVAクイズ`;
+
+  const handleShareOnX = () => {
+    const text = encodeURIComponent(buildShareText());
+    const url = encodeURIComponent(buildChallengeUrl());
+    window.open(
+      `https://twitter.com/intent/tweet?text=${text}&url=${url}`,
+      "_blank",
+      "noopener,noreferrer"
+    );
+  };
+
+  const handleCopyChallengeUrl = async () => {
+    try {
+      await navigator.clipboard.writeText(buildChallengeUrl());
+      setShareCopied(true);
+      setTimeout(() => setShareCopied(false), 2000);
+    } catch {
+      // クリップボードが使えない環境では、URLをそのまま表示して手動コピーしてもらう
+      window.prompt("このURLをコピーしてね", buildChallengeUrl());
+    }
+  };
+
+  const handleNativeShare = async () => {
+    try {
+      await navigator.share({
+        title: "KREVAクイズ | KREVA Knowledge Check",
+        text: buildShareText(),
+        url: buildChallengeUrl(),
+      });
+    } catch {
+      // 共有をキャンセルした場合は何もしない
+    }
+  };
+
   const handleRetry = () => {
+    setIsChallengeMode(false); // リトライはランダム出題に戻す
     setCurrentQuestionIndex(0);
     setScore(0);
     setShowResult(false);
@@ -432,7 +539,28 @@ useEffect(() => {
     <option value="hard">難しい(答えを直接入力して挑戦)</option>
   </select>
     </div>
-          <button onClick={() => setPage("quiz")}>スタート</button>
+          {challenge.questions.length > 0 && (
+            <div className="challenge-banner">
+              <p>挑戦状が届いてるよ！友達と同じ{challenge.questions.length}問に挑戦しよう</p>
+              <button
+                className="challenge-start-button"
+                onClick={() => {
+                  setIsChallengeMode(true);
+                  setPage("quiz");
+                }}
+              >
+                同じ問題に挑戦する
+              </button>
+            </div>
+          )}
+          <button
+            onClick={() => {
+              setIsChallengeMode(false);
+              setPage("quiz");
+            }}
+          >
+            {challenge.questions.length > 0 ? "通常モードでスタート" : "スタート"}
+          </button>
           <button className="ranking-link-button" onClick={() => setPage("ranking")}>
             ランキングを見る
           </button>
@@ -502,6 +630,23 @@ useEffect(() => {
 
           <div className="comment-box">{resultComment}</div>
 
+          <div className="share-section">
+            <p className="share-label">結果をシェアして、同じ問題で勝負しよう</p>
+            <div className="share-buttons">
+              <button type="button" className="share-button share-button-x" onClick={handleShareOnX}>
+                Xでシェア
+              </button>
+              {typeof navigator !== "undefined" && navigator.share && (
+                <button type="button" className="share-button" onClick={handleNativeShare}>
+                  シェアする
+                </button>
+              )}
+              <button type="button" className="share-button" onClick={handleCopyChallengeUrl}>
+                {shareCopied ? "コピーしたよ！" : "挑戦URLをコピー"}
+              </button>
+            </div>
+          </div>
+
           <ScoreSubmitForm score={score} difficulty={selectedDifficulty} />
 
           <h3>各問題の結果</h3>
@@ -512,6 +657,7 @@ useEffect(() => {
               const tags = shuffledQuestions[index]?.tags || [];
               const showOnlyRepresentative = tags.includes("代表のみ");
               const note = shuffledQuestions[index]?.note; // ← この問題に補足情報があれば取得する
+              const stat = questionStats[shuffledQuestions[index]?.FIELD1];
               const isNoteOpen = openNoteIndex === index;
 
               return (
@@ -547,6 +693,12 @@ useEffect(() => {
                   <p>
                     あなたの回答: <strong>{answer.yourAnswer}</strong>
                   </p>
+                  {stat && stat.total > 0 && (
+                    <p className="question-stat">
+                      みんなの正答率: {Math.round((stat.correct / stat.total) * 100)}%
+                      （{stat.total}人中{stat.correct}人正解）
+                    </p>
+                  )}
                   <p>
                     {answer.isCorrect ? (
                       <span style={{ color: "green" }}>正解</span>

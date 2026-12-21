@@ -92,3 +92,59 @@ export const fetchPlayCount = async () => {
   }
   return { success: true, count };
 };
+
+/**
+ * みんなの正答率用に、問題ごとの正誤を記録する。
+ * question_results テーブルが必要（docs/supabase-question-stats.sql 参照）。
+ * テーブルが未作成でもアプリが壊れないよう、エラーは握りつぶして結果だけ返す。
+ * @param {object} params
+ * @param {string} params.anonymousId - このブラウザの匿名ID
+ * @param {string} params.difficulty - 難易度（all / easy / normal / hard）
+ * @param {{questionId: number, isCorrect: boolean}[]} params.results - 問題ごとの正誤
+ */
+export const recordQuestionResults = async ({
+  anonymousId = null,
+  difficulty = null,
+  results = [],
+} = {}) => {
+  if (results.length === 0) return { success: true };
+  const rows = results.map((r) => ({
+    question_id: r.questionId,
+    is_correct: r.isCorrect,
+    difficulty,
+    anonymous_id: anonymousId,
+  }));
+  const { error } = await supabase.from("question_results").insert(rows);
+  if (error) {
+    console.error("問題ごとの結果記録エラー:", error.message);
+    return { success: false, error };
+  }
+  return { success: true };
+};
+
+/**
+ * 指定した問題のみんなの正答率を取得する。
+ * question_stats ビュー（question_id / total / correct）から読む。
+ * テーブル未作成や取得失敗のときは空オブジェクトを返し、正答率は表示されない。
+ * @param {number[]} questionIds
+ * @returns {Promise<Object<number, {total: number, correct: number}>>}
+ */
+export const fetchQuestionStats = async (questionIds = []) => {
+  if (questionIds.length === 0) return {};
+  const { data, error } = await supabase
+    .from("question_stats")
+    .select("question_id, total, correct")
+    .in("question_id", questionIds);
+  if (error) {
+    console.error("正答率取得エラー:", error.message);
+    return {};
+  }
+  const stats = {};
+  for (const row of data || []) {
+    stats[row.question_id] = {
+      total: Number(row.total) || 0,
+      correct: Number(row.correct) || 0,
+    };
+  }
+  return stats;
+};

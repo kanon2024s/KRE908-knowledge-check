@@ -766,3 +766,69 @@ button {
 .note-link:hover {
   color: #564f93;
 }
+
+/* 挑戦URLで開かれたときのトップページの案内 */
+.challenge-banner {
+  margin-top: 20px;
+  padding: 12px 20px;
+  border: 1.5px solid #8b84b8;
+  border-radius: 12px;
+  background-color: #f0eef8;
+  text-align: center;
+}
+
+.challenge-banner p {
+  margin: 0 0 4px 0;
+  font-weight: bold;
+  color: #4a4470;
+}
+
+.challenge-start-button {
+  background-color: #8b84b8;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  padding: 10px 24px;
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+/* 結果画面のシェアボタン */
+.share-section {
+  margin: 12px 0;
+  text-align: center;
+}
+
+.share-label {
+  font-weight: bold;
+  margin-bottom: 6px;
+}
+
+.share-buttons {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.share-button {
+  padding: 8px 18px;
+  font-size: 0.95rem;
+  border-radius: 8px;
+  border: 1.5px solid #8b84b8;
+  background-color: #fff;
+  color: #4a4470;
+  cursor: pointer;
+}
+
+.share-button-x {
+  background-color: #000;
+  border-color: #000;
+  color: #fff;
+}
+
+/* 各問題のみんなの正答率 */
+.question-stat {
+  color: #666;
+  font-size: 0.9rem;
+}
