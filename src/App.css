@@ -908,3 +908,39 @@ button {
   color: #fff;
   font-weight: bold;
 }
+
+/* ==========================================================
+   スマホで右側に白い余白が出る問題への対策
+
+   原因:
+   1. width:100% の要素に padding が上乗せされ（content-box）、
+      画面幅を超えて横にはみ出していた
+   2. 「KREVA,CUEZERO,DABO,ポチョムキン」のような
+      区切りのない長い選択肢が折り返せず、ボタンからはみ出していた
+   ========================================================== */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
+.choice-button {
+  max-width: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.question-progress h2 {
+  overflow-wrap: anywhere;
+}
+
+img {
+  max-width: 100%;
+}
