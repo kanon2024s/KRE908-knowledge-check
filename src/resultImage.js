@@ -55,6 +55,7 @@ export const generateResultImage = async ({
   score,
   total,
   comment,
+  isPerfect = false,
   illustrationDataUrl,
 }) => {
   const width = 1080;
@@ -90,6 +91,13 @@ export const generateResultImage = async ({
   roundRectPath(ctx, 70, 400, 940, 1310, 48);
   ctx.fillStyle = "#f3f0f7";
   ctx.fill();
+  if (isPerfect) {
+    // 全問正解の特別仕様: カードに金の枠
+    roundRectPath(ctx, 70, 400, 940, 1310, 48);
+    ctx.strokeStyle = "#d4a017";
+    ctx.lineWidth = 10;
+    ctx.stroke();
+  }
 
   ctx.fillStyle = "#4a4470";
   ctx.font = "bold 84px sans-serif";
@@ -116,8 +124,8 @@ export const generateResultImage = async ({
   ctx.drawImage(illustration, frameX, frameY, frameSize, frameSize);
   ctx.restore();
   roundRectPath(ctx, frameX, frameY, frameSize, frameSize, 32);
-  ctx.strokeStyle = "#8b84b8";
-  ctx.lineWidth = 4;
+  ctx.strokeStyle = isPerfect ? "#d4a017" : "#8b84b8";
+  ctx.lineWidth = isPerfect ? 8 : 4;
   ctx.stroke();
 
   ctx.textAlign = "center";
@@ -127,6 +135,30 @@ export const generateResultImage = async ({
   ctx.font = "36px sans-serif";
   ctx.fillStyle = "#666";
   ctx.fillText("kreva-knowledge-check.netlify.app", width / 2, 1686);
+
+  if (isPerfect) {
+    // 全問正解スタンプ
+    ctx.save();
+    ctx.translate(872, 512);
+    ctx.rotate(-0.18);
+    ctx.beginPath();
+    ctx.arc(0, 0, 104, 0, Math.PI * 2);
+    ctx.fillStyle = "rgba(255, 248, 220, 0.92)";
+    ctx.fill();
+    ctx.strokeStyle = "#d4a017";
+    ctx.lineWidth = 7;
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.arc(0, 0, 88, 0, Math.PI * 2);
+    ctx.lineWidth = 3;
+    ctx.stroke();
+    ctx.fillStyle = "#b8860b";
+    ctx.font = "bold 52px sans-serif";
+    ctx.textAlign = "center";
+    ctx.fillText("全問", 0, -8);
+    ctx.fillText("正解！", 0, 52);
+    ctx.restore();
+  }
 
   ctx.textAlign = "center";
   ctx.fillStyle = "#fff";

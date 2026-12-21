@@ -116,7 +116,7 @@ function App() {
   // 一言コメントは結果が確定した時点で1回だけ決めて固定する。
   // レンダリングのたびにランダムで選び直すと、補足を開く等の再描画で
   // コメントが変わってしまうため、showResult/scoreが変わらない間は同じ値を返す。
-  // 結果画像は10問全問正解のときだけ表示する
+  // 全問正解かどうか（結果画像の特別仕様の判定に使う）
   const isPerfectScore = shuffledQuestions.length === 10 && score === 10;
 
   const resultComment = useMemo(
@@ -428,7 +428,7 @@ useEffect(() => {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [page]);
 
-  // 結果画像（イラスト入り）を生成する。全問正解時のみ呼ばれる
+  // 結果画像（イラスト入り）を生成する。全スコアで表示し、全問正解時は特別仕様になる
   const createResultImage = async (excludeIndex = null) => {
     setIsGeneratingImage(true);
     try {
@@ -437,6 +437,7 @@ useEffect(() => {
         score,
         total: shuffledQuestions.length,
         comment: resultComment,
+        isPerfect: isPerfectScore,
         illustrationDataUrl: illustration.dataUrl,
       });
       setResultImage((prev) => {
@@ -455,16 +456,16 @@ useEffect(() => {
   };
 
   useEffect(() => {
-    if (page !== "result" || !isPerfectScore) return;
+    if (page !== "result") return;
     createResultImage();
     // 結果画面に入ったタイミングで1回だけ生成する
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [page]);
 
-  // SNSシェア。全問正解時は結果画像を添付する（Xでも画像が付くことを優先）。
+  // SNSシェア。結果画像を添付する（Xでも画像が付くことを優先）。
   // スマホでは共有メニューが開くので、投稿先（X / Instagram等）はユーザーが選ぶ。
   const handleShareOnSns = async () => {
-    if (isPerfectScore && resultImage) {
+    if (resultImage) {
       const file = new File([resultImage.blob], "kreva-quiz-result.png", {
         type: "image/png",
       });
@@ -489,7 +490,7 @@ useEffect(() => {
       link.click();
       return;
     }
-    // 全問正解でないときはテキストと挑戦URLをシェアする
+    // 画像がまだ無いときはテキストと挑戦URLをシェアする
     if (navigator.share) {
       try {
         await navigator.share({
@@ -734,34 +735,22 @@ useEffect(() => {
 
           <div className="share-section">
             <p className="share-label">結果をシェアして、同じ問題で勝負しよう</p>
-            {isPerfectScore && resultImage && (
+            {resultImage && (
               <img
                 src={resultImage.url}
-                alt="全問正解の結果シェア用画像"
+                alt="結果シェア用画像"
                 className="result-image-preview"
               />
             )}
             <div className="share-buttons">
-              {isPerfectScore ? (
-                // 全問正解時: 画像付きで共有メニューからSNSを選んでもらう
-                <button
-                  type="button"
-                  className="share-button share-button-sns"
-                  onClick={handleShareOnSns}
-                  disabled={!resultImage || isGeneratingImage}
-                >
-                  {isGeneratingImage ? "画像を作成中…" : "SNSでシェア"}
-                </button>
-              ) : (
-                // 誤答がある時: Xの投稿画面へ直接飛ぶ
-                <button
-                  type="button"
-                  className="share-button share-button-x"
-                  onClick={handleShareOnX}
-                >
-                  Xでシェア
-                </button>
-              )}
+              <button
+                type="button"
+                className="share-button share-button-sns"
+                onClick={handleShareOnSns}
+                disabled={!resultImage || isGeneratingImage}
+              >
+                {isGeneratingImage ? "画像を作成中…" : "SNSでシェア"}
+              </button>
               <button type="button" className="share-button" onClick={handleCopyChallengeUrl}>
                 {shareCopied ? "コピーしたよ！" : "挑戦URLをコピー"}
               </button>
