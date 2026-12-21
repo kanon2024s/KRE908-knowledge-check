@@ -944,3 +944,12 @@ body {
 img {
   max-width: 100%;
 }
+
+/* SNSシェアボタン（Xの黒とInstagramのピンクを混ぜたグラデーション） */
+.share-button-sns {
+  background: linear-gradient(45deg, #000000, #962fbf, #d62976);
+  border: none;
+  color: #fff;
+  font-weight: bold;
+  padding: 12px 28px;
+}
