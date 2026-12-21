@@ -116,6 +116,9 @@ function App() {
   // 一言コメントは結果が確定した時点で1回だけ決めて固定する。
   // レンダリングのたびにランダムで選び直すと、補足を開く等の再描画で
   // コメントが変わってしまうため、showResult/scoreが変わらない間は同じ値を返す。
+  // 結果画像は10問全問正解のときだけ表示する
+  const isPerfectScore = shuffledQuestions.length === 10 && score === 10;
+
   const resultComment = useMemo(
     () => getRandomCommentForScore(score),
     [showResult, score]
@@ -425,7 +428,7 @@ useEffect(() => {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [page]);
 
-  // 結果画像（イラスト入り）を生成する。イラストを変えるときは excludeIndex で今のを除く
+  // 結果画像（イラスト入り）を生成する。全問正解時のみ呼ばれる
   const createResultImage = async (excludeIndex = null) => {
     setIsGeneratingImage(true);
     try {
@@ -434,7 +437,6 @@ useEffect(() => {
         score,
         total: shuffledQuestions.length,
         comment: resultComment,
-        challengeUrl: buildChallengeUrl(),
         illustrationDataUrl: illustration.dataUrl,
       });
       setResultImage((prev) => {
@@ -453,36 +455,43 @@ useEffect(() => {
   };
 
   useEffect(() => {
-    if (page !== "result") return;
+    if (page !== "result" || !isPerfectScore) return;
     createResultImage();
     // 結果画面に入ったタイミングで1回だけ生成する
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [page]);
 
-  const handleShareResultImage = async () => {
-    if (!resultImage) return;
-    const file = new File([resultImage.blob], "kreva-quiz-result.png", {
-      type: "image/png",
-    });
-    // スマホでは共有メニューからInstagramストーリーズ等へ投稿できる
-    if (navigator.canShare && navigator.canShare({ files: [file] })) {
-      try {
-        await navigator.share({
-          files: [file],
-          title: "KREVAクイズ | KREVA Knowledge Check",
-          text: buildShareText(),
-        });
+  // 結果画像付きシェア。全問正解時は画像を添付し、それ以外はテキストのみ。
+  // スマホでは共有メニューが開くので、X / Instagramはユーザーが選ぶ。
+  const handleShareResult = async (platform) => {
+    if (isPerfectScore && resultImage) {
+      const file = new File([resultImage.blob], "kreva-quiz-result.png", {
+        type: "image/png",
+      });
+      if (navigator.canShare && navigator.canShare({ files: [file] })) {
+        try {
+          await navigator.share({
+            files: [file],
+            title: "KREVAクイズ | KREVA Knowledge Check",
+            text: buildShareText(),
+          });
+        } catch {
+          // 共有をキャンセルした場合は何もしない
+        }
         return;
-      } catch {
-        // 共有をキャンセルした場合は何もしない
+      }
+      if (platform === "instagram") {
+        // 共有メニューが使えない環境では画像をダウンロードする
+        const link = document.createElement("a");
+        link.href = resultImage.url;
+        link.download = "kreva-quiz-result.png";
+        link.click();
         return;
       }
     }
-    // 共有メニューが使えない環境では画像をダウンロードする
-    const link = document.createElement("a");
-    link.href = resultImage.url;
-    link.download = "kreva-quiz-result.png";
-    link.click();
+    if (platform === "x") {
+      handleShareOnX();
+    }
   };
 
   // 今回の問題セットと同じ問題に挑戦できるURLを作る
@@ -512,18 +521,6 @@ useEffect(() => {
     } catch {
       // クリップボードが使えない環境では、URLをそのまま表示して手動コピーしてもらう
       window.prompt("このURLをコピーしてね", buildChallengeUrl());
-    }
-  };
-
-  const handleNativeShare = async () => {
-    try {
-      await navigator.share({
-        title: "KREVAクイズ | KREVA Knowledge Check",
-        text: buildShareText(),
-        url: buildChallengeUrl(),
-      });
-    } catch {
-      // 共有をキャンセルした場合は何もしない
     }
   };
 
@@ -726,38 +723,30 @@ useEffect(() => {
 
           <div className="share-section">
             <p className="share-label">結果をシェアして、同じ問題で勝負しよう</p>
-            {resultImage && (
+            {isPerfectScore && resultImage && (
               <img
                 src={resultImage.url}
-                alt="結果シェア用画像"
+                alt="全問正解の結果シェア用画像"
                 className="result-image-preview"
               />
             )}
             <div className="share-buttons">
               <button
                 type="button"
-                className="share-button share-button-image"
-                onClick={handleShareResultImage}
-                disabled={!resultImage || isGeneratingImage}
+                className="share-button share-button-x"
+                onClick={() => handleShareResult("x")}
+                disabled={isPerfectScore && isGeneratingImage}
               >
-                {isGeneratingImage ? "画像を作成中…" : "結果画像をシェア"}
+                結果をXでシェア
               </button>
-              <button
-                type="button"
-                className="share-button"
-                onClick={() => createResultImage(resultImage?.illustrationIndex)}
-                disabled={isGeneratingImage}
-              >
-                イラストを変える
-              </button>
-            </div>
-            <div className="share-buttons">
-              <button type="button" className="share-button share-button-x" onClick={handleShareOnX}>
-                Xでシェア
-              </button>
-              {typeof navigator !== "undefined" && navigator.share && (
-                <button type="button" className="share-button" onClick={handleNativeShare}>
-                  シェアする
+              {isPerfectScore && (
+                <button
+                  type="button"
+                  className="share-button share-button-image"
+                  onClick={() => handleShareResult("instagram")}
+                  disabled={!resultImage || isGeneratingImage}
+                >
+                  {isGeneratingImage ? "画像を作成中…" : "Instagramでシェア"}
                 </button>
               )}
               <button type="button" className="share-button" onClick={handleCopyChallengeUrl}>

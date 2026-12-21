@@ -1,5 +1,3 @@
-import QRCode from "qrcode";
-
 // 結果シェア用イラストの枚数（public/illustrations/illustration-XX.txt）
 export const ILLUSTRATION_COUNT = 19;
 
@@ -57,7 +55,6 @@ export const generateResultImage = async ({
   score,
   total,
   comment,
-  challengeUrl,
   illustrationDataUrl,
 }) => {
   const width = 1080;
@@ -123,26 +120,13 @@ export const generateResultImage = async ({
   ctx.lineWidth = 4;
   ctx.stroke();
 
-  // 挑戦URLのQRコード
-  try {
-    const qrDataUrl = await QRCode.toDataURL(challengeUrl, {
-      width: 220,
-      margin: 1,
-      color: { dark: "#2e2a4a", light: "#ffffff" },
-    });
-    const qrImage = await loadImage(qrDataUrl);
-    ctx.drawImage(qrImage, 150, 1562, 132, 132);
-  } catch {
-    // QRが作れなくても画像生成自体は続ける
-  }
-
-  ctx.textAlign = "left";
+  ctx.textAlign = "center";
   ctx.fillStyle = "#2e2a4a";
   ctx.font = "bold 46px sans-serif";
-  ctx.fillText("同じ問題に挑戦してね", 320, 1628);
+  ctx.fillText("同じ問題に挑戦してね", width / 2, 1628);
   ctx.font = "36px sans-serif";
   ctx.fillStyle = "#666";
-  ctx.fillText("kreva-knowledge-check.netlify.app", 320, 1686);
+  ctx.fillText("kreva-knowledge-check.netlify.app", width / 2, 1686);
 
   ctx.textAlign = "center";
   ctx.fillStyle = "#fff";
