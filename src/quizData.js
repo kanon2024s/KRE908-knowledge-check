@@ -1007,7 +1007,8 @@ const quizData = [
     "text": "音色 ~2019 Ver.~のPVはどこの国で撮影されたか",
     "choices": "アメリカ;フランス;イギリス;イタリア",
     "correctAnswer": "イギリス",
-    "difficulty": "medium"
+    "difficulty": "medium",
+   "note": "[Youtubeで音色 ～2019 Ver.～を聴く](https://youtu.be/pjU8NM57zQU?si=FTqJOr0RivSZtdC9)"
   },
   {
     "FIELD1": 121,
@@ -1127,7 +1128,8 @@ const quizData = [
    "text": "2026年6月18日に一挙配信リリースされたインスト・アルバム5作品に含まれていないものは次のうちどれ？",
    "choices": "Project K;存在感;GO;嘘と煩悩",
    "correctAnswer": "GO",
-   "difficulty": "medium"
+   "difficulty": "medium",
+   "note": "[公式サイトを見る](https://kreva.club/news-topics/11109/)"
  },
  {
    "FIELD1": 136,
