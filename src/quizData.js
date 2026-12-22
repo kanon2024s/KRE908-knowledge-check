@@ -1228,7 +1228,8 @@ const quizData = [
    "text": "KREVAの読み方は？",
    "choices": "クレヴァ;クレバ;ケレバ;クルバ",
    "correctAnswer": "クレバ",
-   "difficulty": "easy"
+   "difficulty": "easy",
+   "note": "数字で書くと908。DJ名義はdj908。[公式プロフィール](https://kreva.club/profile/)"
  },
  {
    "FIELD1": 148,
@@ -1236,7 +1237,8 @@ const quizData = [
    "text": "KREVAは主に何のジャンルのアーティスト？",
    "choices": "演歌;ロック;ヒップホップ;クラシック",
    "correctAnswer": "ヒップホップ",
-   "difficulty": "easy"
+   "difficulty": "easy",
+   "note": "作詞・作曲・トラックメイクからプロデュースまで全て自身で手がける。[公式プロフィール](https://kreva.club/profile/)"
  },
  {
    "FIELD1": 149,
@@ -1244,7 +1246,8 @@ const quizData = [
    "text": "KREVAが所属するグループは？",
    "choices": "KICK THE CAN CREW;RIP SLYME;m-flo;ORANGE RANGE",
    "correctAnswer": "KICK THE CAN CREW",
-   "difficulty": "easy"
+   "difficulty": "easy",
+   "note": "1997年に3MCで結成し、2004年に活動休止。2017年に14年ぶりのアルバム『KICK!』を発表した。[公式サイトで見る](https://www.kickthecancrew.com/feature/biography)"
  },
  {
    "FIELD1": 150,
@@ -1252,7 +1255,8 @@ const quizData = [
    "text": "KICK THE CAN CREWのKREVA以外のメンバーは？",
    "choices": "RYO-ZとILMARI;VERBALと☆Taku;Mummy-Dと宇多丸;LITTLEとMCU",
    "correctAnswer": "LITTLEとMCU",
-   "difficulty": "easy"
+   "difficulty": "easy",
+   "note": "リーダーはLITTLE。[公式サイトで見る](https://www.kickthecancrew.com/feature/biography)"
  },
  {
    "FIELD1": 151,
@@ -1268,7 +1272,8 @@ const quizData = [
    "text": "「クレバの日」は何月何日？",
    "choices": "9月8日;8月9日;9月18日;6月18日",
    "correctAnswer": "9月8日",
-   "difficulty": "easy"
+   "difficulty": "easy",
+   "note": "2013年に日本記念日協会から正式に認定された。[公式サイトで見る](https://kreva.club/news-topics/7147/)"
  },
  {
    "FIELD1": 153,
@@ -1276,7 +1281,8 @@ const quizData = [
    "text": "代表曲「音色」の読み方は？",
    "choices": "おんしょく;おといろ;ねしょく;ねいろ",
    "correctAnswer": "ねいろ",
-   "difficulty": "easy"
+   "difficulty": "easy",
+   "note": "2004年9月8日発売のソロメジャーデビューシングル。[Youtubeで音色を聴く](https://youtu.be/WRFwZY8Pm6w)"
  },
  {
    "FIELD1": 154,
@@ -1284,7 +1290,8 @@ const quizData = [
    "text": "「イッサイガッサイ」は主にどの季節を歌った曲？",
    "choices": "春;夏;秋;冬",
    "correctAnswer": "夏",
-   "difficulty": "easy"
+   "difficulty": "easy",
+   "note": "アルバム『愛・自分博』に収録。[Youtubeでイッサイガッサイを聴く](https://youtu.be/7FJZWjGjEBc)"
  },
  {
    "FIELD1": 155,
@@ -1292,7 +1299,8 @@ const quizData = [
    "text": "「イッサイガッサイ」の歌詞で、新宿へ買い物に行くのは何曜日？",
    "choices": "Tuesday;Monday;Friday;Saturday",
    "correctAnswer": "Tuesday",
-   "difficulty": "easy"
+   "difficulty": "easy",
+   "note": "[Youtubeでイッサイガッサイを聴く](https://youtu.be/7FJZWjGjEBc)"
  },
  {
    "FIELD1": 156,
@@ -1300,7 +1308,8 @@ const quizData = [
    "text": "「全速力」でKREVAとコラボしているのは？",
    "choices": "星野源;米津玄師;藤井風;三浦大知",
    "correctAnswer": "三浦大知",
-   "difficulty": "easy"
+   "difficulty": "easy",
+   "note": "ベストアルバム『KX』の新曲。[Youtubeで全速力のPVを見る](https://youtu.be/B9kV2qFpDEc)"
  },
  {
    "FIELD1": 157,
@@ -1308,7 +1317,8 @@ const quizData = [
    "text": "「くればいいのに」で歌っているのは、SPITZの誰？",
    "choices": "三輪テツヤ;草野マサムネ;田村明浩;﨑山龍男",
    "correctAnswer": "草野マサムネ",
-   "difficulty": "easy"
+   "difficulty": "easy",
+   "note": "ライブではSONOMIと歌われてきたが、ツアー『K-ing』のゲストDAYにて草野マサムネ本人が登場した。ただしDVDではカットされている。[Youtubeでくればいいのにを聴く](https://youtu.be/rSAyBoMImaQ)"
  },
  {
    "FIELD1": 158,
@@ -1316,7 +1326,8 @@ const quizData = [
    "text": "「ファンキーグラマラス」でKREVAと組んでいるのは？",
    "choices": "宇多丸;ZEEBRA;Mummy-D;般若",
    "correctAnswer": "Mummy-D",
-   "difficulty": "easy"
+   "difficulty": "easy",
+   "note": "マボロシ名義の「ファンキーグラマラス Part2 feat.KREVA」も存在する。[Youtubeでファンキーグラマラスを聴く](https://youtu.be/JFMIKmG5Iaw?si=sjonaC8QJlKyuFRf)"
  },
  {
    "FIELD1": 159,
@@ -1332,7 +1343,8 @@ const quizData = [
    "text": "KREVAがMCバトルで達成した記録は？",
    "choices": "3連覇;2連覇;5連覇;10連覇",
    "correctAnswer": "3連覇",
-   "difficulty": "easy"
+   "difficulty": "easy",
+   "note": "1999年から2001年までB-BOY PARKで3連覇し、殿堂入りを果たした。"
  },
  {
    "FIELD1": 161,
@@ -1340,7 +1352,8 @@ const quizData = [
    "text": "曲名「BESHI」の読み方は？",
    "choices": "ベッシ;ベーシ;ベシ;ビーイーエスエイチアイ",
    "correctAnswer": "ベシ",
-   "difficulty": "easy"
+   "difficulty": "easy",
+   "note": "「バイトルドットコム」のCMソングで、CMにはKREVA本人も出演している。[YoutubeでBESHIを聴く](https://youtu.be/EFlhX5gaa-A)"
  },
  {
    "FIELD1": 162,
@@ -1348,7 +1361,8 @@ const quizData = [
    "text": "シングル「青」と「赤」が収録されているアルバムは？",
    "choices": "新人クレバ;心臓;愛・自分博;SPACE",
    "correctAnswer": "心臓",
-   "difficulty": "easy"
+   "difficulty": "easy",
+   "note": "シングル「青」で静脈、「赤」で動脈を表現し、アルバム『心臓』は9月8日に発売された。[ディスコグラフィー](https://kreva.club/discography/3728/)"
  },
  {
    "FIELD1": 163,
@@ -1356,7 +1370,8 @@ const quizData = [
    "text": "アルバム『愛・自分博』がオリコン1位を取ったことで初となったのは？",
    "choices": "日本人アーティスト初;青森県出身者初;ヒップホップのソロアーティスト初;男性ソロ初",
    "correctAnswer": "ヒップホップのソロアーティスト初",
-   "difficulty": "easy"
+   "difficulty": "easy",
+   "note": "2ndアルバムで、オリコン週間ランキングに初登場1位を記録した。[公式プロフィール](https://kreva.club/profile/)"
  }
 ]
     export default quizData;
